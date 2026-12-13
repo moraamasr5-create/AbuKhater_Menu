@@ -6,7 +6,7 @@ A modern, production-grade digital ordering application for Abu Khater Restauran
 
 ## 1. Architecture Overview
 
-- **Primary Backend & Single Source of Truth:** **Supabase** (`https://htpnxizfqmnnkhemvmdz.supabase.co`).
+- **Primary Backend & Single Source of Truth:** **Supabase** (`https://.supabase.co`).
 - **Realtime Kitchen & Dispatch Integration:** Directly synced with **Abu Khater Delivery / Operations Dashboard** (`AbuKhater_delivery` repository).
 - **Legacy Systems Note:** n8n workflows and direct Google Sheets sync are legacy and have been completely replaced by direct Supabase relational database interactions and RPCs.
 - **Image Assets:** Google Drive URLs stored in `menu_items.image_url` are dynamically transformed into optimized high-res thumbnails via `src/core/utils/googleDrive.js`.
