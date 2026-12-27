@@ -609,6 +609,7 @@ const CustomerPage = () => {
                         <div className="flex surface-recessed-3d p-1.5 rounded-xl sm:rounded-2xl gap-1">
                             {[
                                 { id: 'gps', icon: Compass, label: 'تحديد تلقائي (GPS)' },
+                                { id: 'map', icon: Map, label: 'الخريطة' },
                                 { id: 'fixed', icon: MapPin, label: 'مناطق ثابتة' }
                             ].map(method => (
                                 <button
@@ -646,42 +647,36 @@ const CustomerPage = () => {
                                             </>
                                         )}
                                     </button>
-                                    {/* 
-                                      [مؤقت - قيد التطوير لاحقاً] زر الانتقال للخريطة معلق مؤقتاً
-                                      <button
-                                          type="button"
-                                          onClick={handleLocateAndSwitchToMap}
-                                          disabled={isLocating}
-                                          className="w-full bg-dark-800/70 border border-white/10 shadow text-white px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:border-primary transition-all disabled:opacity-50"
-                                      >
-                                          {isLocating ? <LoadingSpinner size={14} color="text-white" /> : <MapPin size={16} />}
-                                          <span>أين انا! (على الخريطة)</span>
-                                      </button>
-                                    */}
+                                    <button
+                                        type="button"
+                                        onClick={handleLocateAndSwitchToMap}
+                                        disabled={isLocating}
+                                        className="w-full bg-dark-800/70 border border-white/10 shadow text-white px-4 py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-primary hover:border-primary transition-all disabled:opacity-50"
+                                    >
+                                        {isLocating ? <LoadingSpinner size={14} color="text-white" /> : <MapPin size={16} />}
+                                        <span>أين انا! (على الخريطة)</span>
+                                    </button>
                                     {gpsError && <p className="text-red-400 text-[10px] text-center">{gpsError}</p>}
                                 </div>
                             )}
 
-                            {/* 
-                              [مؤقت - قيد التطوير لاحقاً] واجهة الخريطة معلقة مؤقتاً ومحفوظة بالكامل لإعادتها لاحقاً
-                              {locationMethod === 'map' && (
-                                  <div className="w-full space-y-4">
-                                      <div className="relative w-full">
-                                          <div ref={mapRef} className="w-full h-56 sm:h-64 rounded-xl sm:rounded-2xl border border-white/[0.08] overflow-hidden shadow-inner transition-all z-0" />
-                                          <button
-                                              type="button"
-                                              onClick={handleLocateMeOnMap}
-                                              disabled={isLocating}
-                                              className="absolute bottom-4 left-4 z-[400] bg-dark-900/90 backdrop-blur border border-white/10 shadow-lg text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 hover:bg-primary hover:border-primary transition-all disabled:opacity-50"
-                                          >
-                                              {isLocating ? <LoadingSpinner size={14} color="text-white" /> : <MapPin size={14} />}
-                                              <span>أين انا!</span>
-                                          </button>
-                                      </div>
-                                      <p className="text-[10px] text-slate-500 text-center italic">اسحب الخريطة وانقر لتحديد نقطة التوصيل الدقيقة</p>
-                                  </div>
-                              )}
-                            */}
+                            {locationMethod === 'map' && (
+                                <div className="w-full space-y-4">
+                                    <div className="relative w-full">
+                                        <div ref={mapRef} className="w-full h-56 sm:h-64 rounded-xl sm:rounded-2xl border border-white/[0.08] overflow-hidden shadow-inner transition-all z-0" />
+                                        <button
+                                            type="button"
+                                            onClick={handleLocateMeOnMap}
+                                            disabled={isLocating}
+                                            className="absolute bottom-4 left-4 z-[400] bg-dark-900/90 backdrop-blur border border-white/10 shadow-lg text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 hover:bg-primary hover:border-primary transition-all disabled:opacity-50"
+                                        >
+                                            {isLocating ? <LoadingSpinner size={14} color="text-white" /> : <MapPin size={14} />}
+                                            <span>أين انا!</span>
+                                        </button>
+                                    </div>
+                                    <p className="text-[10px] text-slate-500 text-center italic">اسحب الخريطة وانقر لتحديد نقطة التوصيل الدقيقة</p>
+                                </div>
+                            )}
 
                             {locationMethod === 'fixed' && (
                                 <div className="w-full">
