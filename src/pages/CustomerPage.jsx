@@ -646,7 +646,7 @@ const CustomerPage = () => {
                                             </>
                                         )}
                                     </button>
-                                    {/* 
+                                    {
                                       [مؤقت - قيد التطوير لاحقاً] زر الانتقال للخريطة معلق مؤقتاً
                                       <button
                                           type="button"
@@ -657,12 +657,12 @@ const CustomerPage = () => {
                                           {isLocating ? <LoadingSpinner size={14} color="text-white" /> : <MapPin size={16} />}
                                           <span>أين انا! (على الخريطة)</span>
                                       </button>
-                                    */}
+                                    }
                                     {gpsError && <p className="text-red-400 text-[10px] text-center">{gpsError}</p>}
                                 </div>
                             )}
 
-                            {/* 
+                            {
                               [مؤقت - قيد التطوير لاحقاً] واجهة الخريطة معلقة مؤقتاً ومحفوظة بالكامل لإعادتها لاحقاً
                               {locationMethod === 'map' && (
                                   <div className="w-full space-y-4">
@@ -681,7 +681,7 @@ const CustomerPage = () => {
                                       <p className="text-[10px] text-slate-500 text-center italic">اسحب الخريطة وانقر لتحديد نقطة التوصيل الدقيقة</p>
                                   </div>
                               )}
-                            */}
+                            }
 
                             {locationMethod === 'fixed' && (
                                 <div className="w-full">
